@@ -1,6 +1,19 @@
 import { NextResponse } from "next/server";
 import { getLeads, saveLead, updateLeadStatus, deleteLead } from "@/lib/db";
 
+// Helper function to sanitize user inputs and prevent XSS injection
+function sanitizeInput(str: string, maxLength: number = 1000): string {
+  if (typeof str !== "string") return "";
+  return str
+    .trim()
+    .substring(0, maxLength)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#x27;");
+}
+
 export async function GET() {
   try {
     const leads = await getLeads();
@@ -25,11 +38,17 @@ export async function POST(req: Request) {
       );
     }
 
+    // OWASP Sanitization & Payload Cap Rules
+    const cleanName = sanitizeInput(name, 200);
+    const cleanEmail = sanitizeInput(email, 200);
+    const cleanBrief = sanitizeInput(brief, 4000);
+    const cleanBudget = sanitizeInput(budget || "₹10,000 - ₹15,000", 100);
+
     const lead = await saveLead({
-      name,
-      email,
-      brief,
-      budget: budget || "₹10,000 - ₹15,000"
+      name: cleanName,
+      email: cleanEmail,
+      brief: cleanBrief,
+      budget: cleanBudget
     });
 
     return NextResponse.json({ success: true, lead }, { status: 201 });
@@ -53,7 +72,15 @@ export async function PATCH(req: Request) {
       );
     }
 
-    const success = await updateLeadStatus(id, status);
+    const validStatuses = ["New", "Contacted", "In Progress", "Completed"];
+    if (!validStatuses.includes(status)) {
+      return NextResponse.json(
+        { success: false, error: "Invalid status value" },
+        { status: 400 }
+      );
+    }
+
+    const success = await updateLeadStatus(sanitizeInput(id, 100), status);
     if (!success) {
       return NextResponse.json(
         { success: false, error: "Lead not found" },
@@ -82,7 +109,7 @@ export async function DELETE(req: Request) {
       );
     }
 
-    const success = await deleteLead(id);
+    const success = await deleteLead(sanitizeInput(id, 100));
     if (!success) {
       return NextResponse.json(
         { success: false, error: "Lead not found" },
