@@ -1,0 +1,68 @@
+.process-grid {
+  display: grid;
+  grid-template-columns: 28vw 1fr;
+  gap: 5vw;
+}
+
+@media (max-width: 900px) {
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.process-sticky-col {
+  position: sticky;
+  top: 18vh;
+  height: fit-content;
+  max-width: 400px;
+  aspect-ratio: 3 / 4;
+}
+
+.process-row {
+  position: relative;
+  padding-left: 2.5rem;
+  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform, opacity;
+}
+
+/* Per-row vertical alignment rail */
+.process-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-hairline);
+  transition: all 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* State rules */
+.process-row[data-state="active"] {
+  transform: translateX(14px);
+  opacity: 1.0 !important;
+}
+
+.process-row[data-state="active"]::before {
+  width: 3px;
+  background: var(--color-jade);
+  box-shadow: 0 0 0 1px rgba(31,77,66,0.22),
+              0 0 12px  rgba(31,77,66,0.34),
+              0 0 28px  rgba(31,77,66,0.16);
+}
+
+.process-row[data-state="passed"] {
+  opacity: 0.42;
+}
+
+.process-row[data-state="idle"] {
+  opacity: 0.30;
+}
+
+.process-label {
+  transition: color 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.process-row[data-state="active"] .process-label {
+  color: var(--color-jade);
+}

@@ -1,0 +1,191 @@
+@font-face {
+  font-family: 'Satoshi Variable';
+  src: url('/fonts/Satoshi-Variable.woff2') format('woff2');
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('/fonts/Inter-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/fonts/GeistMono-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@import "tailwindcss";
+
+@theme {
+  /* PAPER — backgrounds */
+  --color-paper:          #F6F4F0;   /* page default — warm, never #FFF */
+  --color-paper-raised:   #FFFDFA;   /* cards, elevated surfaces */
+  --color-paper-sunken:   #EFEBE4;   /* insets, alternating bands */
+  --color-paper-edge:     #E4DFD5;
+
+  /* INK — foregrounds */
+  --color-ink:            #141311;   /* primary text, the mark */
+  --color-ink-2:          #4A463E;   /* body copy */
+  --color-ink-3:          #8A8479;   /* meta, captions */
+  --color-hairline:       #DCD6CB;   /* 1px rules */
+
+  /* JADE — primary accent */
+  --color-jade:           #1F4D42;
+  --color-jade-hover:     #2A6555;
+  --color-jade-wash:      #E7EFEB;
+  --color-jade-hairline:  #C3D6CE;
+
+  /* CLAY — secondary, /motion route ONLY */
+  --color-clay:           #B8654A;
+  --color-clay-wash:      #F6EAE4;
+
+  /* Loader chamber — the ONE dark surface */
+  --color-chamber:        #141311;
+
+  --font-display: "Satoshi Variable", system-ui, sans-serif;
+  --font-body:    "Inter Variable", system-ui, sans-serif;
+  --font-mono:    "Geist Mono", ui-monospace, monospace;
+
+  --ease-entrance: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-travel:   cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-dash:     cubic-bezier(0.16, 1, 0.30, 1);
+  --ease-hover:    cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root {
+  /* 8px base grid */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 3rem;
+  --s-6: 4rem;
+  --s-7: 6rem;
+  --s-8: 8rem;
+  --s-9: 12rem;
+  --s-10: 16rem;
+
+  /* Typography size clamps */
+  --t-hero:  clamp(2.75rem, 1.10rem + 6.2vw, 6.25rem);
+  --t-d1:    clamp(2.50rem, 1.25rem + 5.33vw, 6.00rem);
+  --t-d2:    clamp(2.00rem, 1.20rem + 3.41vw, 4.25rem);
+  --t-d3:    clamp(1.625rem, 1.13rem + 2.11vw, 3.00rem);
+  --t-lead:  clamp(1.25rem, 1.09rem + 0.67vw, 1.6875rem);
+  --t-body:  clamp(1.0625rem, 1.02rem + 0.19vw, 1.1875rem);
+  --t-small: 0.9375rem;
+  --t-meta:  0.8125rem;
+  --t-micro: 0.6875rem;
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+::selection {
+  background: var(--color-jade-hairline);
+  color: var(--color-ink);
+}
+
+/* Scroll lock + pre-paint dark surface for the loading screen overlay.
+   The overlay itself is a client-only component (ssr:false, to dodge a
+   hydration mismatch) so it does not exist in the server HTML. Without
+   this rule the very first paint shows the real (light) page for however
+   long it takes the client bundle to mount the overlay — a flash that
+   ranges from imperceptible on a fast local machine to multiple seconds
+   on a throttled connection. Painting --color-chamber here, keyed off
+   the same static `loader-active` class already present in the SSR
+   markup, closes that gap without depending on any JS running first. */
+html.loader-active,
+html.loader-active body {
+  overflow: hidden !important;
+  background: var(--color-chamber) !important;
+}
+
+/* Typography Utility Classes */
+.t-hero {
+  font-family: var(--font-display);
+  font-size: var(--t-hero);
+  font-weight: 500;
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  max-width: 13ch;
+}
+
+.t-d1 {
+  font-family: var(--font-display);
+  font-size: var(--t-d1);
+  font-weight: 500;
+  line-height: 1.00;
+  letter-spacing: -0.028em;
+  max-width: 18ch;
+}
+
+.t-d2 {
+  font-family: var(--font-display);
+  font-size: var(--t-d2);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.022em;
+  max-width: 22ch;
+}
+
+.t-d3 {
+  font-family: var(--font-display);
+  font-size: var(--t-d3);
+  font-weight: 500;
+  line-height: 1.10;
+  letter-spacing: -0.018em;
+}
+
+.t-lead {
+  font-family: var(--font-body);
+  font-size: var(--t-lead);
+  font-weight: 400;
+  line-height: 1.50;
+  letter-spacing: -0.010em;
+  max-width: 44ch;
+}
+
+.t-body {
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: 0;
+  max-width: 68ch;
+}
+
+.t-small {
+  font-family: var(--font-body);
+  font-size: var(--t-small);
+  font-weight: 400;
+  line-height: 1.50;
+}
+
+.t-meta {
+  font-family: var(--font-mono);
+  font-size: var(--t-meta);
+  font-weight: 500;
+  line-height: 1.30;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+}
+
+.t-micro {
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  line-height: 1.20;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}

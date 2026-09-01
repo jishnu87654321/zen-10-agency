@@ -1,0 +1,10 @@
+/* 3D Animated Cards Stack Testimonials Section Styles */
+
+#details {
+  perspective: 1000px;
+}
+
+.details-card-transformed {
+  will-change: transform, filter;
+  transform-style: preserve-3d;
+}

@@ -1,0 +1,46 @@
+.pricing-card {
+  position: relative;
+  background: var(--color-paper-raised);
+  border: 1px solid var(--color-hairline);
+  overflow: hidden;
+  transition: color 320ms cubic-bezier(0.32, 0.72, 0, 1), border-color 320ms cubic-bezier(0.32, 0.72, 0, 1);
+  z-index: 1;
+}
+
+.pricing-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-jade);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+  z-index: -1;
+}
+
+.pricing-card:hover {
+  color: var(--color-paper) !important;
+  border-color: var(--color-jade);
+}
+
+.pricing-card:hover::before {
+  transform: scaleY(1);
+}
+
+/* Children colour transitions on card hover */
+.pricing-card:hover .pricing-title,
+.pricing-card:hover .pricing-price,
+.pricing-card:hover .pricing-icon {
+  color: var(--color-paper) !important;
+}
+
+.pricing-card:hover .pricing-desc,
+.pricing-card:hover .pricing-list-item,
+.pricing-card:hover .pricing-meta {
+  color: var(--color-jade-wash) !important;
+}
+
+.pricing-card:hover .pricing-btn {
+  background: var(--color-paper) !important;
+  color: var(--color-jade) !important;
+}

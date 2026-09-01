@@ -1,0 +1,165 @@
+.fan-hero-text {
+  position: absolute;
+  left: 6vw;                    /* NOT centred, NOT auto margins */
+  top: clamp(96px, 20vh, 176px);
+  transform: none;              /* NOT translateY(-50%) */
+  max-width: 40vw;              /* reserves the left column */
+  text-align: left;             /* NOT center */
+  z-index: 10;
+}
+
+.fan-headline {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.75rem, 1.1rem + 6.2vw, 6.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  max-width: 13ch;              /* forces exactly 3 lines */
+  color: var(--color-ink);
+  overflow: hidden;             /* clip-path sweep must not bleed outside heading */
+}
+
+.fan-lead {
+  margin-top: 2rem;
+  max-width: 44ch;
+  font-size: var(--t-lead);
+}
+
+.fan-ctas {
+  margin-top: 3rem;
+  display: flex;
+  gap: 1rem;
+}
+
+/* Positioned card wrapper — animation values unchanged */
+.fan-card {
+  position: absolute;
+  left: 0;                      /* GSAP writes x; left stays 0 */
+  top: 50%;                     /* Positioned to allow clear space below headers */
+  width: 22vw;                  /* Aspect ratio 16/10 */
+  translate: 0 -50%;            /* CSS `translate` property — NOT transform */
+  transform-origin: center center;
+  will-change: transform;
+  pointer-events: auto;
+}
+
+/* CSS initial start states matching START array values side-by-side. */
+.fan-card[data-card="0"] { transform: translateX(52.0vw) rotate(-5.0deg) scale(1.00); z-index: 3; }
+.fan-card[data-card="1"] { transform: translateX(60.5vw) rotate(-2.2deg) scale(0.94); z-index: 2; }
+.fan-card[data-card="2"] { transform: translateX(68.0vw) rotate( 1.6deg) scale(0.88); z-index: 1; }
+
+/* THE PHOTO — replaces .fan-card-frame and .fan-card-media entirely */
+.fan-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;        /* 16:10 landscape viewport ratio */
+  overflow: hidden;
+  border-radius: 8px;           /* 8px soft border radius */
+  background: var(--color-paper-sunken);
+  /* No padding. No border. No background frame. No label pill. */
+}
+
+.fan-photo__img {
+  object-fit: cover;
+  object-position: top;         /* Show website hero section */
+  transition: transform 700ms var(--ease-hover);
+}
+
+.fan-photo:hover .fan-photo__img {
+  transform: scale(1.04);
+}
+
+.fan-work-text {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10vh;                    /* Raised slightly to prevent overlapping with cards */
+  text-align: center;
+  z-index: 5;                   /* BELOW the cards (z 8) — deliberate. */
+  opacity: 0;                   /* CSS hides it. GSAP reveals at 0.42. */
+}
+
+.fan-card-caption {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 0.75rem;
+  background: rgba(255, 253, 250, 0.95);
+  backdrop-filter: blur(8px);
+  padding: 1rem;
+  border: 1px solid var(--color-hairline);
+  opacity: 0;
+  transform: translateY(16px);
+  will-change: transform, opacity;
+  pointer-events: auto;
+}
+
+.fan-card-caption__label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-jade);
+  margin-bottom: 0.25rem;
+}
+
+.fan-card-caption__title {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+
+.fan-card-caption__desc {
+  font-size: 0.75rem;
+  color: var(--color-ink-2);
+  margin-top: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.fan-card-caption__live {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink-3);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+
+.fan-card-caption__live:hover {
+  color: var(--color-jade);
+}
+
+/* Hero Word Pullout Animation Mask Styles */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  margin-right: 0.26em;
+}
+
+.word-pullout-inner {
+  display: inline-block;
+}
+
+.hero-title-mask {
+  display: block;
+  clip-path: inset(0 0% 0 0);
+  will-change: clip-path;
+}
+
+html.loader-active .hero-title-mask {
+  clip-path: inset(0 100% 0 0);
+}
+
+html.loader-active .fan-lead,
+html.loader-active .fan-ctas {
+  opacity: 0;
+}
