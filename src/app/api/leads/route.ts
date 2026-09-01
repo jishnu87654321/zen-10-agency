@@ -1,6 +1,32 @@
 import { NextResponse } from "next/server";
 import { getLeads, saveLead, updateLeadStatus, deleteLead } from "@/lib/db";
 
+// In-Memory Rate Limiter Map (IP Address -> Array of Timestamps)
+const rateLimitMap = new Map<string, number[]>();
+
+function getClientIp(req: Request): string {
+  const xff = req.headers.get("x-forwarded-for");
+  if (xff) return xff.split(",")[0].trim();
+  const realIp = req.headers.get("x-real-ip");
+  if (realIp) return realIp.trim();
+  return "127.0.0.1";
+}
+
+function checkRateLimit(ip: string, limit: number = 10, windowMs: number = 60000): boolean {
+  const now = Date.now();
+  const timestamps = rateLimitMap.get(ip) || [];
+  const validTimestamps = timestamps.filter((t) => now - t < windowMs);
+
+  if (validTimestamps.length >= limit) {
+    rateLimitMap.set(ip, validTimestamps);
+    return true; // Rate limit exceeded
+  }
+
+  validTimestamps.push(now);
+  rateLimitMap.set(ip, validTimestamps);
+  return false; // Allowed
+}
+
 // Helper function to sanitize user inputs and prevent XSS injection
 function sanitizeInput(str: string, maxLength: number = 1000): string {
   if (typeof str !== "string") return "";
@@ -14,8 +40,16 @@ function sanitizeInput(str: string, maxLength: number = 1000): string {
     .replace(/'/g, "&#x27;");
 }
 
-export async function GET() {
+export async function GET(req: Request) {
   try {
+    const ip = getClientIp(req);
+    if (checkRateLimit(`GET-${ip}`, 60, 60000)) {
+      return NextResponse.json(
+        { success: false, error: "Too many GET requests. Please wait a minute." },
+        { status: 429, headers: { "Retry-After": "60" } }
+      );
+    }
+
     const leads = await getLeads();
     return NextResponse.json({ success: true, leads });
   } catch (error) {
@@ -28,6 +62,15 @@ export async function GET() {
 
 export async function POST(req: Request) {
   try {
+    const ip = getClientIp(req);
+    // Rate limit: Max 10 POST submissions per minute per IP
+    if (checkRateLimit(`POST-${ip}`, 10, 60000)) {
+      return NextResponse.json(
+        { success: false, error: "Rate limit exceeded. Too many brief submissions from your IP. Please try again in 60 seconds." },
+        { status: 429, headers: { "Retry-After": "60" } }
+      );
+    }
+
     const body = await req.json();
     const { name, email, brief, budget } = body;
 
@@ -62,6 +105,14 @@ export async function POST(req: Request) {
 
 export async function PATCH(req: Request) {
   try {
+    const ip = getClientIp(req);
+    if (checkRateLimit(`PATCH-${ip}`, 30, 60000)) {
+      return NextResponse.json(
+        { success: false, error: "Too many status update requests." },
+        { status: 429, headers: { "Retry-After": "60" } }
+      );
+    }
+
     const body = await req.json();
     const { id, status } = body;
 
@@ -99,6 +150,14 @@ export async function PATCH(req: Request) {
 
 export async function DELETE(req: Request) {
   try {
+    const ip = getClientIp(req);
+    if (checkRateLimit(`DELETE-${ip}`, 20, 60000)) {
+      return NextResponse.json(
+        { success: false, error: "Too many delete requests." },
+        { status: 429, headers: { "Retry-After": "60" } }
+      );
+    }
+
     const { searchParams } = new URL(req.url);
     const id = searchParams.get("id");
 
