@@ -12,9 +12,7 @@ export interface Lead {
   createdAt: string;
 }
 
-const DATABASE_URL =
-  process.env.DATABASE_URL ||
-  "postgresql://neondb_owner:npg_klG3uL1szaTV@ep-floral-breeze-az9okp9s-pooler.c-3.ap-southeast-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require";
+const DATABASE_URL = process.env.DATABASE_URL;
 
 const sql = DATABASE_URL ? neon(DATABASE_URL) : null;
 
