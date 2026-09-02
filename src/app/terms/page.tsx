@@ -65,14 +65,14 @@ export default function TermsPage() {
           </section>
 
           <section className="flex flex-col gap-3">
-            <h2 className="text-xl font-display font-medium text-ink">4. Transparent Pricing & Milestone Payments</h2>
+            <h2 className="text-xl font-display font-medium text-ink">4. Project Scope Tiers & Milestone Payments</h2>
             <p>
-              Our studio operates on clear, honest pricing tiers:
+              Our studio operates on clear, transparent project scope tiers:
             </p>
             <ul className="list-disc pl-6 flex flex-col gap-2">
-              <li><strong className="text-ink">Essential Web Work:</strong> Starting at ₹10,000.</li>
-              <li><strong className="text-ink">Websites + Booking System:</strong> ₹15,000 – ₹20,000 (Negotiable, includes full SEO optimization).</li>
-              <li><strong className="text-ink">High-End Commercial & CRM Systems:</strong> ₹25,000+ (Includes custom database architecture and 99% uptime guarantee).</li>
+              <li><strong className="text-ink">Essential Web Work:</strong> Custom portfolio, marketing, or business storefront websites built for speed.</li>
+              <li><strong className="text-ink">Websites + Booking System:</strong> Interactive web portals with integrated appointment scheduling & booking systems.</li>
+              <li><strong className="text-ink">High-End Commercial & CRM Systems:</strong> Enterprise-grade commercial websites with full CRM integration & 99% uptime guarantee.</li>
             </ul>
             <p>
               Milestone payments are due according to the schedule agreed upon in your SOW. Late payments may pause project execution.

@@ -85,7 +85,7 @@ export async function POST(req: Request) {
     const cleanName = sanitizeInput(name, 200);
     const cleanEmail = sanitizeInput(email, 200);
     const cleanBrief = sanitizeInput(brief, 4000);
-    const cleanBudget = sanitizeInput(budget || "₹10,000 - ₹15,000", 100);
+    const cleanBudget = sanitizeInput(budget || "Essential Website", 100);
 
     const lead = await saveLead({
       name: cleanName,

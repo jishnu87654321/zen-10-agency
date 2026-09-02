@@ -3,9 +3,9 @@ import { useState } from "react";
 import Link from "next/link";
 
 const BUDGET_OPTIONS = [
-  "₹10,000 - ₹15,000",
-  "₹15,000 - ₹20,000 (Negotiable)",
-  "₹25,000+ (High-End Commercial)"
+  "Essential Website",
+  "Websites + Booking System",
+  "CRM & Commercial Systems"
 ];
 
 export default function ContactPage() {
@@ -91,7 +91,7 @@ export default function ContactPage() {
         <div className="max-w-2xl flex flex-col gap-6">
           <h1 className="t-d1 text-ink leading-[1.05]">Start a project.</h1>
           <p className="t-lead text-ink-2 pl-0">
-            Tell us about your project timeline and budget constraints. We read every brief and answer within 24 hours.
+            Tell us about your project scope and timeline. We read every brief and answer within 24 hours.
           </p>
         </div>
 
@@ -181,7 +181,7 @@ export default function ContactPage() {
 
                 {/* Budget */}
                 <div className="flex flex-col gap-3">
-                  <label className="text-xs font-mono text-ink-3 uppercase">05 / PROJECT BUDGET</label>
+                  <label className="text-xs font-mono text-ink-3 uppercase">05 / PROJECT SCOPE</label>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {BUDGET_OPTIONS.map((b) => (
                       <button

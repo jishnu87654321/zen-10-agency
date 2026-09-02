@@ -12,7 +12,7 @@ export default function StudioPage() {
           <Link href="/" className="hover:text-jade transition-colors">← BACK TO HOME</Link>
           <span>STUDIO INDEX</span>
         </div>
-        <h1 className="t-d1 text-ink max-w-3xl leading-[1.05]">Services, process, and budgets.</h1>
+        <h1 className="t-d1 text-ink max-w-3xl leading-[1.05]">Services, process, and deliverables.</h1>
         <p className="t-lead text-ink-2 max-w-xl pl-0">
           A boutique agency in Hyderabad crafting high-fidelity storefronts, dashboard tools, and custom animations.
         </p>

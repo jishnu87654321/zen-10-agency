@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -8,10 +8,6 @@ import "./pricing-section.css";
 
 export default function PricingSection() {
   const containerRef = useRef<HTMLDivElement>(null);
-  
-  const [price1, setPrice1] = useState(0);
-  const [price2, setPrice2] = useState(0);
-  const [price3, setPrice3] = useState(0);
 
   useEffect(() => {
     if (process.env.NODE_ENV !== "production") {
@@ -26,41 +22,31 @@ export default function PricingSection() {
   useGSAP(() => {
     gsap.registerPlugin(ScrollTrigger);
 
-    const priceObj = { val1: 0, val2: 0, val3: 0 };
-
-    // GSAP ScrollTrigger price numerals roll-up (snap: 1, duration: 1.4s)
-    gsap.to(priceObj, {
-      val1: 10000,
-      val2: 15000,
-      val3: 25000,
-      duration: 1.4,
-      ease: "power2.out",
-      scrollTrigger: {
-        trigger: containerRef.current,
-        start: "top 80%",
-        once: true
-      },
-      onUpdate: () => {
-        setPrice1(Math.round(priceObj.val1));
-        setPrice2(Math.round(priceObj.val2));
-        setPrice3(Math.round(priceObj.val3));
+    gsap.fromTo(
+      ".pricing-card",
+      { y: 30, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        stagger: 0.15,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: "top 80%",
+          once: true
+        }
       }
-    });
+    );
   }, { scope: containerRef });
-
-  const formatPrice = (val: number) => {
-    return new Intl.NumberFormat("en-IN", {
-      maximumFractionDigits: 0
-    }).format(val);
-  };
 
   const tiers = [
     {
       num: "01",
       title: "Essential Websites",
       desc: "Custom portfolio, marketing, or business storefront websites built for speed.",
-      priceDisplay: `₹${formatPrice(price1)}`,
-      suffix: "starting",
+      scopeHighlight: "Fast-Track Storefront",
+      suffix: "STARTER SCOPE",
       features: [
         "100% custom responsive layout",
         "Fast page load & zero layout shift",
@@ -72,8 +58,8 @@ export default function PricingSection() {
       num: "02",
       title: "Websites + Booking System",
       desc: "Interactive web portals with integrated appointment scheduling & booking systems.",
-      priceDisplay: price2 >= 15000 ? "₹15,000 – ₹20,000" : `₹${formatPrice(price2)}`,
-      suffix: "negotiable",
+      scopeHighlight: "Portal & Booking Engine",
+      suffix: "INTERACTIVE SCOPE",
       features: [
         "Custom reservation & booking system",
         "Full SEO optimization included",
@@ -85,8 +71,8 @@ export default function PricingSection() {
       num: "03",
       title: "CRM & Commercial Systems",
       desc: "Enterprise-grade commercial websites with full CRM integration & 99% uptime guarantee.",
-      priceDisplay: price3 >= 25000 ? "₹25,000+" : `₹${formatPrice(price3)}`,
-      suffix: "high-end commercial",
+      scopeHighlight: "Full Database & CRM",
+      suffix: "ENTERPRISE SCOPE",
       features: [
         "99% Uptime guarantee & robust setup",
         "Custom CRM & database API integration",
@@ -108,16 +94,16 @@ export default function PricingSection() {
         <div className="flex flex-col gap-4">
           <div className="h-[1px] bg-hairline w-full" />
           <div className="flex justify-between items-center text-t-meta text-ink-3">
-            <span>04 / STUDIO BUDGETS</span>
-            <span>TRANSPARENT TIER FEES</span>
+            <span>04 / SERVICE TIERS</span>
+            <span>TAILORED SCOPES</span>
           </div>
         </div>
 
         {/* Introduction */}
         <div className="max-w-xl">
-          <h2 className="t-d2 text-ink mb-6">Honest pricing for real client work.</h2>
+          <h2 className="t-d2 text-ink mb-6">Tailored scopes for real client work.</h2>
           <p className="t-lead text-ink-2">
-            No hidden setup fees. No visual builder hosting rents. Transparent tier options tailored to your business needs in Hyderabad.
+            No visual builder lock-in or hidden hosting rents. Custom engineered project tiers tailored to your exact business requirements in Hyderabad.
           </p>
         </div>
 
@@ -131,7 +117,7 @@ export default function PricingSection() {
               <div className="flex flex-col gap-6">
                 <div className="flex justify-between items-center">
                   <span className="pricing-meta font-mono text-xs text-ink-3">{tier.num}</span>
-                  <span className="pricing-meta font-mono text-[10px] bg-jade-wash text-jade px-2.5 py-0.5 tracking-wider uppercase">
+                  <span className="pricing-meta font-mono text-[10px] bg-jade-wash text-jade px-2.5 py-0.5 tracking-wider uppercase font-semibold">
                     {tier.suffix}
                   </span>
                 </div>
@@ -140,8 +126,8 @@ export default function PricingSection() {
                 
                 <p className="pricing-desc t-small text-ink-2 leading-relaxed">{tier.desc}</p>
                 
-                <div className="pricing-price font-display text-[clamp(1.75rem,2.5vw,3rem)] font-semibold text-ink leading-none mt-2">
-                  {tier.priceDisplay}
+                <div className="pricing-price font-display text-[clamp(1.25rem,1.6vw,1.75rem)] font-medium text-ink leading-snug mt-2">
+                  {tier.scopeHighlight}
                 </div>
 
                 <div className="w-full h-[1px] bg-hairline/60" />

@@ -42,7 +42,7 @@ export default function PrivacyPage() {
             <p>We collect information that you voluntarily provide to us when expressing interest in our services:</p>
             <ul className="list-disc pl-6 flex flex-col gap-2">
               <li>
-                <strong className="text-ink">Project Inquiry Form Submissions (/contact):</strong> Full Name, Business Email Address, Mandatory Phone Number, Project Scope Description, and Selected Budget Tier.
+                <strong className="text-ink">Project Inquiry Form Submissions (/contact):</strong> Full Name, Business Email Address, Mandatory Phone Number, Project Scope Description, and Selected Project Scope Tier.
               </li>
               <li>
                 <strong className="text-ink">Quick Pop-Up Inquiries:</strong> Full Name, Mandatory Phone Number, and Brief Requirements.

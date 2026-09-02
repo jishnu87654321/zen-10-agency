@@ -46,7 +46,7 @@ const TESTIMONIALS = [
     profession: "Digital Product Client",
     rating: 5,
     description:
-      "Honest pricing, zero fluff, and exceptional execution. The fastest site we have ever owned with flawless mobile responsiveness.",
+      "Transparent scoping, zero fluff, and exceptional execution. The fastest site we have ever owned with flawless mobile responsiveness.",
   },
 ];
 
