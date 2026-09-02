@@ -229,17 +229,18 @@ export default function FanOutHero() {
         ref={stickyRef} 
         className="w-full h-screen overflow-hidden relative flex flex-col justify-center items-center"
       >
-        {/* z-index 5: Selected Work Headings */}
-        <div 
-          ref={workTextRef}
-          className="fan-work-text pointer-events-none translate-y-12"
-        >
-          <div className="text-t-meta text-jade mb-4 tracking-[0.14em]">02 / SELECTED WORK</div>
-          <h2 className="t-d1 text-ink text-center max-w-[20ch]">Selected work.</h2>
-        </div>
+        {/*
+          Heading order note (SEO): .fan-hero-text (h1) is placed before
+          .fan-work-text (h2) in DOM/reading order so the document's single
+          h1 precedes its first h2, even though the h2 group is drawn
+          beneath it (z-index 5 vs 10). Both blocks are `position: absolute`
+          inside this sticky stage, so DOM order has no effect on the
+          animated visual stacking or timing — only z-index does. Do not
+          reorder without re-checking fan-out-hero.css.
+        */}
 
         {/* z-index 10: Hero Left-aligned Core Text */}
-        <div 
+        <div
           ref={heroTextRef}
           className="fan-hero-text pointer-events-none"
         >
@@ -252,19 +253,28 @@ export default function FanOutHero() {
             {renderPulloutWords("A design studio in Hyderabad making premium web work at honest prices.")}
           </p>
           <div className="fan-ctas pointer-events-auto">
-            <Link 
-              href="/work" 
+            <Link
+              href="/work"
               className="px-6 py-3 bg-jade text-paper font-mono text-xs tracking-wider uppercase font-medium hover:bg-jade-hover transition-colors rounded-none"
             >
               See our work →
             </Link>
-            <Link 
-              href="/studio#services" 
+            <Link
+              href="/studio#services"
               className="px-6 py-3 border border-hairline text-ink font-mono text-xs tracking-wider uppercase font-medium hover:bg-paper-sunken transition-colors rounded-none"
             >
               What we do
             </Link>
           </div>
+        </div>
+
+        {/* z-index 5: Selected Work Headings */}
+        <div
+          ref={workTextRef}
+          className="fan-work-text pointer-events-none translate-y-12"
+        >
+          <div className="text-t-meta text-jade mb-4 tracking-[0.14em]">02 / SELECTED WORK</div>
+          <h2 className="t-d1 text-ink text-center max-w-[20ch]">Selected work.</h2>
         </div>
 
         {/* z-index 8: Pinned Stage Bare Photographs */}
@@ -394,7 +404,7 @@ export default function FanOutHero() {
         {/* BK Overseas mobile card */}
         <article className="w-full flex flex-col border border-hairline bg-paper-raised p-4 gap-4">
           <Link href="/work/bk-overseas" className="fan-photo">
-            <Image src="/work/bk-overseas/desktop.webp" alt="BK Overseas" fill sizes="100vw" priority loading="eager" className="fan-photo__img" />
+            <Image src="/work/bk-overseas/desktop.webp" alt="BK Overseas homepage, showing the deep navy hero and editorial marquee" fill sizes="100vw" priority loading="eager" className="fan-photo__img" />
           </Link>
           <div className="flex flex-col gap-2">
             <div className="flex justify-between items-center text-xs font-mono text-ink-3">
@@ -421,7 +431,7 @@ export default function FanOutHero() {
         {/* Melius Overseas mobile card */}
         <article className="w-full flex flex-col border border-hairline bg-paper-raised p-4 gap-4">
           <Link href="/work/melius-overseas" className="fan-photo">
-            <Image src="/work/melius/desktop.webp" alt="Melius Overseas" fill sizes="100vw" className="fan-photo__img" />
+            <Image src="/work/melius/desktop.webp" alt="Melius Overseas homepage, showing the 3-step medical placement roadmap and partner university marquee" fill sizes="100vw" className="fan-photo__img" />
           </Link>
           <div className="flex flex-col gap-2">
             <div className="flex justify-between items-center text-xs font-mono text-ink-3">
@@ -448,7 +458,7 @@ export default function FanOutHero() {
         {/* Kadai mobile card */}
         <article className="w-full flex flex-col border border-hairline bg-paper-raised p-4 gap-4">
           <Link href="/work/kadai" className="fan-photo">
-            <Image src="/work/kadai/desktop.webp" alt="Kadai" fill sizes="100vw" className="fan-photo__img" />
+            <Image src="/work/kadai/desktop.webp" alt="Kadai restaurant homepage, showing the dark luxury hearth atmosphere and gold accents" fill sizes="100vw" className="fan-photo__img" />
           </Link>
           <div className="flex flex-col gap-2">
             <div className="flex justify-between items-center text-xs font-mono text-ink-3">

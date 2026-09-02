@@ -76,7 +76,7 @@ export default function ServicesSection() {
             {[...Array(10)].map((_, i) => (
               <div key={i} className="relative w-full h-full bg-hairline overflow-hidden">
                 <div 
-                  className="ten-segment-fill absolute inset-0 bg-color-jade origin-left"
+                  className="ten-segment-fill absolute inset-0 bg-jade origin-left"
                   style={{ transform: "scaleX(0)" }}
                 />
               </div>

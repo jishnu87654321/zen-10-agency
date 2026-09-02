@@ -89,6 +89,13 @@ html {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-body);
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
 }
 
 ::selection {
@@ -96,19 +103,11 @@ html {
   color: var(--color-ink);
 }
 
-/* Scroll lock + pre-paint dark surface for the loading screen overlay.
-   The overlay itself is a client-only component (ssr:false, to dodge a
-   hydration mismatch) so it does not exist in the server HTML. Without
-   this rule the very first paint shows the real (light) page for however
-   long it takes the client bundle to mount the overlay — a flash that
-   ranges from imperceptible on a fast local machine to multiple seconds
-   on a throttled connection. Painting --color-chamber here, keyed off
-   the same static `loader-active` class already present in the SSR
-   markup, closes that gap without depending on any JS running first. */
+/* Scroll lock for light paper loading screen overlay */
 html.loader-active,
 html.loader-active body {
   overflow: hidden !important;
-  background: var(--color-chamber) !important;
+  background: var(--color-paper) !important;
 }
 
 /* Typography Utility Classes */

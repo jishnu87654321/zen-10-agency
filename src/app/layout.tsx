@@ -10,8 +10,66 @@ import Footer from "@/components/layout/footer";
 import InquiryModal from "@/components/ui/inquiry-modal";
 
 export const metadata: Metadata = {
-  title: "ZEN10 · Premium Web Work",
-  description: "A design studio in Hyderabad making premium web work at honest prices.",
+  metadataBase: new URL("https://zen10.in"),
+  title: {
+    default: "ZEN10 — Web Design Studio in Hyderabad",
+    template: "%s · ZEN10",
+  },
+  description:
+    "ZEN10, a design studio in Hyderabad making premium web work at honest prices. Websites and custom tools, built with care.",
+  keywords: [
+    "web design Hyderabad",
+    "website design agency India",
+    "custom web development",
+    "UI UX design studio",
+  ],
+  authors: [{ name: "ZEN10" }],
+  alternates: { canonical: "https://zen10.in" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: "https://zen10.in",
+    siteName: "ZEN10",
+  },
+  twitter: { card: "summary_large_image" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
+};
+
+// Organization + LocalBusiness (Part 3.1). Every value below matches copy
+// that is genuinely live on the site — the contact page's real Hyderabad
+// address and the studio's own description. No sameAs profiles are listed
+// because none are confirmed live; add one only once it's a real, live URL.
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": ["Organization", "LocalBusiness"],
+  "@id": "https://zen10.in/#organization",
+  name: "ZEN10",
+  url: "https://zen10.in",
+  description:
+    "ZEN10, a web design studio in Hyderabad making premium web work at honest prices.",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Financial District, Gachibowli",
+    addressLocality: "Hyderabad",
+    addressRegion: "Telangana",
+    postalCode: "500032",
+    addressCountry: "IN",
+  },
+  areaServed: { "@type": "Country", name: "India" },
+  priceRange: "₹₹",
+};
+
+// WebSite schema (Part 3.2). No SearchAction: /work does not support a
+// ?q= query parameter, so declaring one would be a false capability claim.
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  url: "https://zen10.in",
+  name: "ZEN10",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -43,6 +101,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               if (!reduced && !skip) document.documentElement.classList.add('loader-active');
             } catch(e) {}})();`,
           }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
       </head>
       <body className="min-h-full flex flex-col bg-paper text-ink selection:bg-jade-hairline selection:text-ink">

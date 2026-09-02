@@ -1,8 +1,30 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 
+export const metadata: Metadata = {
+  title: "Motion & Brand Design",
+  description:
+    "Marks, type systems, and animation that carry a brand — not a logo and a guess. ZEN10's motion and physics lab, Hyderabad.",
+  alternates: { canonical: "https://zen10.in/motion" },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://zen10.in" },
+    { "@type": "ListItem", position: 2, name: "Motion" },
+  ],
+};
+
 export default function MotionPage() {
   return (
+    <>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+    />
     <div className="bg-[#F6EAE4] text-[#141311] min-h-screen py-24 px-6 md:px-[clamp(1.25rem,5vw,6rem)] flex flex-col justify-between selection:bg-[#B8654A]/30 selection:text-[#141311]">
       <div className="max-w-[1440px] mx-auto w-full flex flex-col gap-16">
         
@@ -67,5 +89,6 @@ export default function MotionPage() {
 
       </div>
     </div>
+    </>
   );
 }

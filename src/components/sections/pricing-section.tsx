@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import "./pricing-section.css";
+import { PRICING_TIERS } from "@/lib/pricing-data";
 
 export default function PricingSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -40,47 +41,7 @@ export default function PricingSection() {
     );
   }, { scope: containerRef });
 
-  const tiers = [
-    {
-      num: "01",
-      title: "Essential Websites",
-      desc: "Custom portfolio, marketing, or business storefront websites built for speed.",
-      scopeHighlight: "Fast-Track Storefront",
-      suffix: "STARTER SCOPE",
-      features: [
-        "100% custom responsive layout",
-        "Fast page load & zero layout shift",
-        "Self-hosted variable typography",
-        "Core metadata & clean codebase"
-      ]
-    },
-    {
-      num: "02",
-      title: "Websites + Booking System",
-      desc: "Interactive web portals with integrated appointment scheduling & booking systems.",
-      scopeHighlight: "Portal & Booking Engine",
-      suffix: "GROWTH SCOPE",
-      features: [
-        "Custom reservation & booking system",
-        "Full SEO optimization included",
-        "Automated customer notification flow",
-        "Interactive GSAP scroll animations"
-      ]
-    },
-    {
-      num: "03",
-      title: "CRM & Commercial Systems",
-      desc: "Enterprise-grade commercial websites with full CRM integration & 99% uptime guarantee.",
-      scopeHighlight: "Full Database & CRM",
-      suffix: "ENTERPRISE SCOPE",
-      features: [
-        "99% Uptime guarantee & robust setup",
-        "Custom CRM & database API integration",
-        "Advanced technical SEO & schema markups",
-        "High-concurrency performance & security"
-      ]
-    }
-  ];
+  const tiers = PRICING_TIERS;
 
   return (
     <section 

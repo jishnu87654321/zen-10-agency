@@ -4,6 +4,15 @@ import Link from "next/link";
 import DeviceFrame from "@/components/ui/device-frame";
 import AnimatedCardsStack from "@/components/ui/animated-cards-stack";
 
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://zen10.in" },
+    { "@type": "ListItem", position: 2, name: "Work" },
+  ],
+};
+
 const PROJECTS = [
   {
     slug: "bk-overseas",
@@ -42,6 +51,11 @@ const PROJECTS = [
 
 export default function WorkIndexPage() {
   return (
+    <>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+    />
     <div className="bg-paper text-ink min-h-screen py-24 px-6 md:px-[clamp(1.25rem,5vw,6rem)]">
       <div className="max-w-[1440px] mx-auto w-full flex flex-col gap-16">
         
@@ -71,7 +85,7 @@ export default function WorkIndexPage() {
               className="group flex flex-col gap-6 border border-hairline bg-paper-raised p-6 hover:-translate-y-2 transition-all duration-300 shadow-sm justify-between"
             >
               <div className="flex flex-col gap-4">
-                <DeviceFrame variant="laptop" src={project.img} alt={project.title} />
+                <DeviceFrame variant="laptop" src={project.img} alt={`${project.title} homepage — ${project.desc}`} />
                 <div className="flex flex-col gap-2 mt-2">
                   <div className="flex justify-between items-center text-t-meta text-ink-3">
                     <span>{project.label} · {project.year}</span>
@@ -107,5 +121,6 @@ export default function WorkIndexPage() {
 
       </div>
     </div>
+    </>
   );
 }

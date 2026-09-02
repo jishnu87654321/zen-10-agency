@@ -1,0 +1,21 @@
+# ZEN10
+
+> ZEN10, a design studio in Hyderabad making premium web work at honest
+> prices. Websites and custom tools, built with care.
+
+## Pages
+
+- [Home](https://zen10.in/): Overview, services, and selected work.
+- [Work](https://zen10.in/work): Case studies — BK Overseas, Melius
+  Overseas, Kadai.
+- [Motion](https://zen10.in/motion): Motion and brand design work.
+- [Studio](https://zen10.in/studio): Services, process, pricing tiers, and FAQ.
+- [Contact](https://zen10.in/contact): Start a project.
+
+## About
+
+ZEN10 is a web design studio based in Hyderabad, India, building
+websites, custom tools, and motion/brand identity work. Pricing is
+scoped per project across three tiers — Essential Websites, Websites +
+Booking System, and CRM & Commercial Systems — not hidden behind a
+generic "contact us."

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -22,7 +23,7 @@ const PROJECTS = {
     role: "Design & Full Stack Build",
     partnerUniversities: "42 Universities across 11 Countries",
     tech: ["Next.js App Router", "Tailwind CSS v4", "Lenis Scroll", "GSAP Marquee"],
-    brief: "BK Overseas needed a digital presence that matched the gravity of medical school admissions. Rather than aggressive lead-gen forms, they needed a boutique editorial studio interface that communicated trust, strategic clarity, and quiet confidence.",
+    brief: "ZEN10 built BK Overseas a boutique editorial studio interface — communicating trust, strategic clarity, and quiet confidence instead of aggressive lead-gen forms, to match the gravity of medical school admissions.",
     approach: "Built around a deep navy (#0d1b3e) chamber palette, high-contrast display typography, and a continuous horizontal ticker marquee. We structured the advisory journey with numbered section markers (021 — 112) to make university selection clear and methodical.",
     built: [
       "Editorial university matrix across 11 countries (Russia, Georgia, Kazakhstan, Uzbekistan, Caribbean).",
@@ -42,7 +43,7 @@ const PROJECTS = {
     role: "Design & Full Stack Build",
     partnerUniversities: "15+ European Partner Faculties",
     tech: ["Next.js", "Motion", "Material Symbols", "WebP Asset Optimization"],
-    brief: "Melius Overseas needed an accessible digital portal to guide aspiring doctors toward top European medical faculties including Semmelweis, Charles University, and Medical University of Warsaw.",
+    brief: "ZEN10 built Melius Overseas an accessible digital portal guiding aspiring doctors toward top European medical faculties, including Semmelweis, Charles University, and the Medical University of Warsaw.",
     approach: "Engineered around a clear 3-step placement roadmap: Profile Evaluation → Application & Strategy → Departure & Stay. We introduced dual scrolling university partner marquees and an embedded video reveal for physical admission letters.",
     built: [
       "Dual scrolling university partner marquees featuring top European medical institutions.",
@@ -62,7 +63,7 @@ const PROJECTS = {
     role: "Brand Identity & Web",
     partnerUniversities: "Established 1999 · Yelahanka New Town",
     tech: ["Client-Side React", "CSS Grid Layouts", "Custom SVG Vector Graphics"],
-    brief: "Serving the Yelahanka New Town community with roots extending back to 1999, Kadai required an online dining experience that reflected their multi-cuisine heritage — spanning Coastal Mangalore specialties, Naati dishes, Tandoori delights, and authentic Andhra meals.",
+    brief: "ZEN10 built Kadai an online dining experience reflecting their multi-cuisine heritage — Coastal Mangalore specialties, Naati dishes, Tandoori delights, and authentic Andhra meals — for a restaurant serving Yelahanka New Town since 1999.",
     approach: "Created a dark luxury hearth atmosphere featuring rich culinary photography, gold accents, and single-page section scrolling navigation (#story, #craft, #artisans, #menu).",
     built: [
       "Interactive multi-cuisine menu showcase with regional specialty filtering.",
@@ -75,6 +76,23 @@ const PROJECTS = {
   }
 };
 
+export async function generateMetadata(props: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await props.params;
+  const project = PROJECTS[slug as keyof typeof PROJECTS];
+  if (!project) return {};
+
+  return {
+    title: `${project.title} — Case Study`,
+    description: project.brief,
+    alternates: { canonical: `https://zen10.in/work/${slug}` },
+    openGraph: {
+      images: [{ url: `/work/${project.folder}/desktop.webp` }],
+    },
+  };
+}
+
 export default async function ProjectPage(props: { params: Promise<{ slug: string }> }) {
   const { slug } = await props.params;
   const project = PROJECTS[slug as keyof typeof PROJECTS];
@@ -86,10 +104,40 @@ export default async function ProjectPage(props: { params: Promise<{ slug: strin
   const nextSlug = slug === "bk-overseas" ? "melius-overseas" : slug === "melius-overseas" ? "kadai" : "bk-overseas";
   const nextProjectTitle = PROJECTS[nextSlug].title;
 
+  // CreativeWork (Part 3.4) + BreadcrumbList (Part 3.5), values pulled
+  // directly from the `project` object rendered on this page.
+  const creativeWorkSchema = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    description: project.brief,
+    creator: { "@id": "https://zen10.in/#organization" },
+    url: `https://zen10.in/work/${slug}`,
+    image: `https://zen10.in/work/${project.folder}/desktop.webp`,
+    dateCreated: project.year,
+  };
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://zen10.in" },
+      { "@type": "ListItem", position: 2, name: "Work", item: "https://zen10.in/work" },
+      { "@type": "ListItem", position: 3, name: project.title },
+    ],
+  };
+
   return (
     <div className="bg-paper text-ink min-h-screen py-16 px-6 md:px-[clamp(1.25rem,5vw,6rem)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(creativeWorkSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
+      />
       <div className="max-w-[1440px] mx-auto w-full flex flex-col gap-16">
-        
+
         {/* Navigation Breadcrumb */}
         <div className="flex justify-between items-center text-t-meta text-ink-3">
           <Link href="/work" className="hover:text-jade transition-colors">← BACK TO ALL WORK</Link>
@@ -115,7 +163,7 @@ export default async function ProjectPage(props: { params: Promise<{ slug: strin
 
         {/* Lead Device Frame Hero */}
         <div className="w-full max-w-5xl mx-auto py-6">
-          <DeviceFrame variant="laptop" src={`/work/${project.folder}/desktop.webp`} alt={`${project.title} Lead Screenshot`} priority />
+          <DeviceFrame variant="laptop" src={`/work/${project.folder}/desktop.webp`} alt={`${project.title} homepage — ${project.tagline}`} priority />
         </div>
 
         {/* Details Grid */}
@@ -187,16 +235,16 @@ export default async function ProjectPage(props: { params: Promise<{ slug: strin
         {/* Desktop & Mobile Dual Frames */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 py-12 items-center border-t border-hairline">
           <div className="md:col-span-8">
-            <DeviceFrame variant="laptop" src={`/work/${project.folder}/detail-1.webp`} alt={`${project.title} Detail 1`} />
+            <DeviceFrame variant="laptop" src={`/work/${project.folder}/detail-1.webp`} alt={`${project.title} desktop interface detail — ${project.detail}`} />
           </div>
           <div className="md:col-span-4">
-            <DeviceFrame variant="mobile" src={`/work/${project.folder}/mobile.webp`} alt={`${project.title} Mobile View`} />
+            <DeviceFrame variant="mobile" src={`/work/${project.folder}/mobile.webp`} alt={`${project.title} on mobile, showing the responsive layout`} />
           </div>
         </div>
 
         {/* Secondary Detail Capture */}
         <div className="w-full max-w-5xl mx-auto py-6">
-          <DeviceFrame variant="laptop" src={`/work/${project.folder}/detail-2.webp`} alt={`${project.title} Detail 2`} />
+          <DeviceFrame variant="laptop" src={`/work/${project.folder}/detail-2.webp`} alt={`${project.title} interface detail, second view`} />
         </div>
 
         {/* Next Case Study Router */}
