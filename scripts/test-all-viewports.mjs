@@ -82,7 +82,8 @@ async function runFrontendAudit() {
           return !!document.querySelector(".fixed.top-0.left-0.w-2.h-2");
         });
 
-        const passed = status >= 200 && status < 400 && !overflow && !hasCustomCursor;
+        const expectedStatus = route === "/404" ? 404 : 200;
+        const passed = (route === "/404" ? status === 404 : status >= 200 && status < 400) && !overflow && !hasCustomCursor;
         if (!passed) totalErrors++;
 
         console.log(
