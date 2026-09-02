@@ -185,3 +185,14 @@ html.loader-active body {
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+
+@media (max-width: 899px) {
+  .footer-mark {
+    width: clamp(3rem, 40vw, 6rem);
+    aspect-ratio: 160 / 104;
+    height: auto;
+  }
+  .footer-mark-wrapper {
+    overflow: visible;
+  }
+}

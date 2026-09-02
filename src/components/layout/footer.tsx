@@ -120,8 +120,8 @@ export default function Footer() {
             </div>
 
             {/* Self-drawing Ensō Mark */}
-            <div className="w-[180px] h-[117px] shrink-0">
-              <svg viewBox="0 0 160 104" fill="none" className="w-full h-full text-jade">
+            <div className="footer-mark-wrapper w-[180px] h-[117px] shrink-0">
+              <svg viewBox="0 0 160 104" fill="none" className="footer-mark w-full h-full text-jade">
                 {/* Arc path */}
                 <path
                   d="M 81.88 8.27 A 49.25 50 0 1 0 101.08 27.76"
