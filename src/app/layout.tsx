@@ -37,6 +37,9 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
+  verification: {
+    google: "google8c1eb9c0dad7bdbd",
+  },
 };
 
 // Organization + LocalBusiness (Part 3.1). Every value below matches copy
