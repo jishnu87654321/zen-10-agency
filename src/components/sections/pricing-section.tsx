@@ -13,8 +13,8 @@ export default function PricingSection() {
     if (process.env.NODE_ENV !== "production") {
       const win = window as unknown as { __ZEN10_MOUNTED__?: string[] };
       win.__ZEN10_MOUNTED__ ??= [];
-      if (!win.__ZEN10_MOUNTED__.includes("PricingSection v2.0")) {
-        win.__ZEN10_MOUNTED__.push("PricingSection v2.0");
+      if (!win.__ZEN10_MOUNTED__.includes("PricingSection v2.1")) {
+        win.__ZEN10_MOUNTED__.push("PricingSection v2.1");
       }
     }
   }, []);
@@ -59,7 +59,7 @@ export default function PricingSection() {
       title: "Websites + Booking System",
       desc: "Interactive web portals with integrated appointment scheduling & booking systems.",
       scopeHighlight: "Portal & Booking Engine",
-      suffix: "INTERACTIVE SCOPE",
+      suffix: "GROWTH SCOPE",
       features: [
         "Custom reservation & booking system",
         "Full SEO optimization included",

@@ -6,7 +6,6 @@ import BootManifest from "@/components/layout/boot-manifest";
 import Zen10LoaderClient from "@/components/brand/zen10-loader-client";
 import Header from "@/components/layout/header";
 import Footer from "@/components/layout/footer";
-import CustomCursor from "@/components/ui/custom-cursor";
 
 import InquiryModal from "@/components/ui/inquiry-modal";
 
@@ -49,7 +48,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-full flex flex-col bg-paper text-ink selection:bg-jade-hairline selection:text-ink">
         <LenisProvider>
           <BootManifest />
-          <CustomCursor />
           <Zen10LoaderClient />
           <InquiryModal />
           <Header />
