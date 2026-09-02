@@ -19,7 +19,7 @@ export default function Zen10Loader() {
     if (process.env.NODE_ENV !== "production") {
       const win = window as unknown as { __ZEN10_MOUNTED__?: string[] };
       win.__ZEN10_MOUNTED__ ??= [];
-      win.__ZEN10_MOUNTED__.push("Zen10Loader v14.0 (Light Theme Staggered Loader)");
+      win.__ZEN10_MOUNTED__.push("Zen10Loader v15.0 (Universal Ratio-Agnostic Light Loader)");
     }
 
     const params = new URLSearchParams(window.location.search);
@@ -29,16 +29,12 @@ export default function Zen10Loader() {
     const inject = params.get("__injectError") === "1";
     const noMo   = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Phone / coarse-pointer check for static phone treatment
-    const isPhone = window.matchMedia(
-      "(max-width: 599px), (pointer: coarse) and (max-width: 900px)"
-    ).matches;
-
-    const willPlay = !noMo && !skip && !isPhone;
-    const reason = skip ? "skip-param" : noMo ? "reduced-motion" : isPhone ? "phone-device" : "fresh-load";
+    // Loader plays universally across all screen widths and aspect ratios unless reduced-motion or ?loader=skip
+    const willPlay = !noMo && !skip;
+    const reason = skip ? "skip-param" : noMo ? "reduced-motion" : "fresh-load";
 
     console.log(
-      `%c[Zen10Loader] v14.0 · lightTheme=true · reducedMotion=${noMo} · isPhone=${isPhone} · willPlay=${willPlay} · reason=${reason}`,
+      `%c[Zen10Loader] v15.0 · lightTheme=true · reducedMotion=${noMo} · willPlay=${willPlay} · reason=${reason}`,
       "color:#1F4D42;font-weight:bold"
     );
 
@@ -101,7 +97,7 @@ export default function Zen10Loader() {
           "html.loader-active": document.documentElement.classList.contains("loader-active"),
         };
 
-        console.log("%c[Zen10Loader] v14.0 VISIBILITY REPORT", "font-weight:bold;color:#1F4D42");
+        console.log("%c[Zen10Loader] v15.0 VISIBILITY REPORT", "font-weight:bold;color:#1F4D42");
         console.table(report);
       }, 250);
     }

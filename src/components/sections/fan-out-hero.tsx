@@ -394,7 +394,7 @@ export default function FanOutHero() {
         {/* BK Overseas mobile card */}
         <article className="w-full flex flex-col border border-hairline bg-paper-raised p-4 gap-4">
           <Link href="/work/bk-overseas" className="fan-photo">
-            <Image src="/work/bk-overseas/desktop.webp" alt="BK Overseas" fill sizes="100vw" className="fan-photo__img" />
+            <Image src="/work/bk-overseas/desktop.webp" alt="BK Overseas" fill sizes="100vw" priority loading="eager" className="fan-photo__img" />
           </Link>
           <div className="flex flex-col gap-2">
             <div className="flex justify-between items-center text-xs font-mono text-ink-3">

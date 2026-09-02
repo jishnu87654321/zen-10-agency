@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════
-   ZEN10 — LIGHT THEME RATIO-AGNOSTIC LOADER STYLES (v14.0)
+   ZEN10 — UNIVERSAL LIGHT THEME LOADER STYLES (v15.0)
    ──────────────────────────────────────────────────────────────────────
    Centered mark + staggered tagline + symmetric 3-column hairlines.
    Tuned to ZEN10 light paper palette (#F6F4F0 paper, #141311 ink, #1F4D42 jade).
@@ -46,12 +46,12 @@ html.loader-active body {
 
 .loader-rules::before {
   grid-column: 1;
-  margin-inline: clamp(24px, 6vw, 96px);
+  margin-inline: clamp(16px, 5vw, 96px);
 }
 
 .loader-rules::after {
   grid-column: 3;
-  margin-inline: clamp(24px, 6vw, 96px);
+  margin-inline: clamp(16px, 5vw, 96px);
 }
 
 /* Content Block */
@@ -63,10 +63,11 @@ html.loader-active body {
   align-items: center;
   justify-content: center;
   text-align: center;
+  padding: 0 1rem;
 }
 
 .loader__mark {
-  width: clamp(96px, 12vmin, 160px);
+  width: clamp(80px, 14vmin, 160px);
   height: auto;
   aspect-ratio: 160 / 104;
   display: block;
@@ -80,15 +81,16 @@ html.loader-active body {
 
 .loader__tagline {
   font-family: var(--font-mono, monospace);
-  font-size: clamp(0.8125rem, 1.4vmin, 1rem);
+  font-size: clamp(0.75rem, 1.4vmin, 1rem);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #141311;
   font-weight: 600;
-  margin-top: clamp(14px, 3.2vmin, 26px);
+  margin-top: clamp(14px, 3vmin, 26px);
   text-align: center;
   white-space: normal;
   max-width: 90vw;
+  line-height: 1.4;
 }
 
 .loader__underline-wrap {
@@ -105,24 +107,6 @@ html.loader-active body {
   height: 100%;
   background-color: #1F4D42;
   transform-origin: center center;
-}
-
-/* Phone Breakpoint */
-@media (max-width: 599px), (pointer: coarse) and (max-width: 900px) {
-  .loader-rules {
-    display: none;
-  }
-
-  .loader__mark {
-    width: clamp(72px, 22vmin, 100px);
-  }
-
-  .loader__tagline {
-    font-size: clamp(0.75rem, 3.2vw, 0.875rem);
-    letter-spacing: 0.12em;
-    max-width: 280px;
-    line-height: 1.4;
-  }
 }
 
 /* Reduced Motion */
