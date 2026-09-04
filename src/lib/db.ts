@@ -60,14 +60,14 @@ export async function getLeads(): Promise<Lead[]> {
         FROM leads
         ORDER BY created_at DESC
       `;
-      return rows.map((r: any) => ({
-        id: r.id,
-        name: r.name,
-        email: r.email,
-        brief: r.brief,
-        budget: r.budget,
+      return rows.map((r: Record<string, unknown>) => ({
+        id: r.id as string,
+        name: r.name as string,
+        email: r.email as string,
+        brief: r.brief as string,
+        budget: r.budget as string,
         status: (r.status as Lead["status"]) || "New",
-        createdAt: r.createdAt ? new Date(r.createdAt).toISOString() : new Date().toISOString()
+        createdAt: r.createdAt ? new Date(r.createdAt as string).toISOString() : new Date().toISOString()
       }));
     } catch (err) {
       console.error("Neon DB query error, falling back to local storage:", err);

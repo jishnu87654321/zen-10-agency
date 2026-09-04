@@ -173,7 +173,7 @@ export default function Zen10Loader() {
 
     // Hero readiness & font gate
     const heroReadyPromise = new Promise<void>(res => {
-      if ((window as any).__ZEN10_HERO_READY__) return res();
+      if ((window as unknown as { __ZEN10_HERO_READY__?: boolean }).__ZEN10_HERO_READY__) return res();
       window.addEventListener("zen10:hero-ready", () => res(), { once: true });
     });
 

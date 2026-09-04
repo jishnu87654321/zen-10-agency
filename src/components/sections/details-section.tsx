@@ -240,7 +240,7 @@ export default function DetailsSection() {
                       </span>
                     </div>
                     <blockquote className="text-sm md:text-base text-ink font-normal leading-relaxed">
-                      "{testimonial.description}"
+                      &ldquo;{testimonial.description}&rdquo;
                     </blockquote>
                   </div>
 

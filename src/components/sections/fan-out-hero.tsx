@@ -60,7 +60,7 @@ export default function FanOutHero() {
     }
 
     // Step 3: Signal immediately when hero component is mounted & CSS start positions applied
-    (window as any).__ZEN10_HERO_READY__ = true;
+    (window as unknown as { __ZEN10_HERO_READY__?: boolean }).__ZEN10_HERO_READY__ = true;
     window.dispatchEvent(new Event("zen10:hero-ready"));
 
     let played = false;

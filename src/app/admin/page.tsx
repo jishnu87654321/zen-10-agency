@@ -4,7 +4,12 @@ import Link from "next/link";
 import { Lead } from "@/lib/db";
 
 export default function AdminPage() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
+    if (typeof window !== "undefined") {
+      return sessionStorage.getItem("zen10-admin-auth") === "true";
+    }
+    return false;
+  });
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState("");
@@ -14,14 +19,6 @@ export default function AdminPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
   const [activeTab, setActiveTab] = useState<"ENQUIRIES" | "REGISTRATIONS" | "ALL">("ENQUIRIES");
-
-  useEffect(() => {
-    const auth = sessionStorage.getItem("zen10-admin-auth");
-    if (auth === "true") {
-      setIsAuthenticated(true);
-      fetchLeads();
-    }
-  }, []);
 
   const fetchLeads = async () => {
     setLoading(true);
@@ -37,6 +34,31 @@ export default function AdminPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    let isMounted = true;
+
+    fetch("/api/leads")
+      .then((res) => res.json())
+      .then((data) => {
+        if (isMounted && data.success) {
+          setLeads(data.leads);
+        }
+      })
+      .catch((err) => {
+        console.error("Failed to fetch leads:", err);
+      })
+      .finally(() => {
+        if (isMounted) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [isAuthenticated]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
