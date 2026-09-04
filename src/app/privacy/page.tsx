@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy",
+  description: "How ZEN10 collects, uses, and protects information from visitors and clients.",
+  robots: { index: false, follow: true },
+  alternates: { canonical: "https://zen10.in/privacy" },
+};
 
 export default function PrivacyPage() {
   return (

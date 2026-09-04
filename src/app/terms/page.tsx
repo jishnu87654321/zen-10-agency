@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  description: "The terms governing use of the ZEN10 website and services.",
+  robots: { index: false, follow: true },
+  alternates: { canonical: "https://zen10.in/terms" },
+};
 
 export default function TermsPage() {
   return (

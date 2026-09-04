@@ -1,23 +1,24 @@
 <svg
-  viewBox="0 0 160 104"
+  viewBox="0 0 160 160"
   fill="none"
   xmlns="http://www.w3.org/2000/svg"
 >
-  {/* Ensō (the 0) with stroke-width raised to 11 */}
+  <rect width="160" height="160" rx="36" fill="#141311" />
+  <!-- Ensō (the 0) -->
   <path
-    d="M 81.88 8.27 A 49.25 50 0 1 0 101.08 27.76"
-    stroke="#141311"
+    d="M 100.68 36.27 A 49.25 50 0 1 0 119.88 55.76"
+    stroke="#FFFFFF"
     stroke-width="11"
     stroke-linecap="butt"
     fill="none"
   />
-  {/* Vertical Stroke (the 1) with stroke-width raised to 11 */}
+  <!-- Vertical Stroke (the 1) -->
   <line
-    x1="126.5"
-    y1="2"
-    x2="126.5"
-    y2="102"
-    stroke="#141311"
+    x1="145.3"
+    y1="30"
+    x2="145.3"
+    y2="130"
+    stroke="#FFFFFF"
     stroke-width="11"
     stroke-linecap="butt"
   />
