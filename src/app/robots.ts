@@ -8,16 +8,16 @@ import { MetadataRoute } from "next";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
-      { userAgent: "*", allow: "/" },
-      { userAgent: "GPTBot", allow: "/" }, // OpenAI training + browsing
-      { userAgent: "OAI-SearchBot", allow: "/" }, // ChatGPT search
-      { userAgent: "ChatGPT-User", allow: "/" }, // live ChatGPT fetch
-      { userAgent: "ClaudeBot", allow: "/" }, // Anthropic
-      { userAgent: "anthropic-ai", allow: "/" },
-      { userAgent: "PerplexityBot", allow: "/" }, // Perplexity
-      { userAgent: "Google-Extended", allow: "/" }, // Gemini / AI Overviews
-      { userAgent: "CCBot", allow: "/" }, // Common Crawl
-      { userAgent: "Bingbot", allow: "/" }, // feeds Copilot
+      { userAgent: "*", allow: "/", disallow: ["/admin", "/api/"] },
+      { userAgent: "GPTBot", allow: "/", disallow: ["/admin", "/api/"] }, // OpenAI training + browsing
+      { userAgent: "OAI-SearchBot", allow: "/", disallow: ["/admin", "/api/"] }, // ChatGPT search
+      { userAgent: "ChatGPT-User", allow: "/", disallow: ["/admin", "/api/"] }, // live ChatGPT fetch
+      { userAgent: "ClaudeBot", allow: "/", disallow: ["/admin", "/api/"] }, // Anthropic
+      { userAgent: "anthropic-ai", allow: "/", disallow: ["/admin", "/api/"] },
+      { userAgent: "PerplexityBot", allow: "/", disallow: ["/admin", "/api/"] }, // Perplexity
+      { userAgent: "Google-Extended", allow: "/", disallow: ["/admin", "/api/"] }, // Gemini / AI Overviews
+      { userAgent: "CCBot", allow: "/", disallow: ["/admin", "/api/"] }, // Common Crawl
+      { userAgent: "Bingbot", allow: "/", disallow: ["/admin", "/api/"] }, // feeds Copilot
     ],
     sitemap: "https://zen10.in/sitemap.xml",
     host: "https://zen10.in",

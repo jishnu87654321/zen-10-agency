@@ -86,7 +86,7 @@ export async function getLeads(): Promise<Lead[]> {
 
 export async function saveLead(leadData: Omit<Lead, "id" | "status" | "createdAt">): Promise<Lead> {
   const newLead: Lead = {
-    id: `lead-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 6)}`,
+    id: `lead-${Date.now().toString(36)}-${crypto.randomUUID()}`,
     name: leadData.name,
     email: leadData.email,
     brief: leadData.brief,

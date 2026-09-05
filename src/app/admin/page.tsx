@@ -4,12 +4,13 @@ import Link from "next/link";
 import { Lead } from "@/lib/db";
 
 export default function AdminPage() {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
+  const [token, setToken] = useState<string>(() => {
     if (typeof window !== "undefined") {
-      return sessionStorage.getItem("zen10-admin-auth") === "true";
+      return sessionStorage.getItem("zen10-admin-token") || "";
     }
-    return false;
+    return "";
   });
+  const isAuthenticated = !!token;
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loginError, setLoginError] = useState("");
@@ -20,10 +21,20 @@ export default function AdminPage() {
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
   const [activeTab, setActiveTab] = useState<"ENQUIRIES" | "REGISTRATIONS" | "ALL">("ENQUIRIES");
 
-  const fetchLeads = async () => {
+  const fetchLeads = async (authToken?: string) => {
+    const key = authToken || token;
+    if (!key) return;
     setLoading(true);
     try {
-      const res = await fetch("/api/leads");
+      const res = await fetch("/api/leads", {
+        headers: {
+          "x-admin-key": key,
+        },
+      });
+      if (res.status === 401) {
+        handleLogout();
+        return;
+      }
       const data = await res.json();
       if (res.ok && data.success) {
         setLeads(data.leads);
@@ -36,13 +47,23 @@ export default function AdminPage() {
   };
 
   useEffect(() => {
-    if (!isAuthenticated) return;
+    if (!token) return;
     let isMounted = true;
 
-    fetch("/api/leads")
-      .then((res) => res.json())
+    fetch("/api/leads", {
+      headers: {
+        "x-admin-key": token,
+      },
+    })
+      .then((res) => {
+        if (res.status === 401) {
+          handleLogout();
+          return null;
+        }
+        return res.json();
+      })
       .then((data) => {
-        if (isMounted && data.success) {
+        if (isMounted && data && data.success) {
           setLeads(data.leads);
         }
       })
@@ -58,34 +79,45 @@ export default function AdminPage() {
     return () => {
       isMounted = false;
     };
-  }, [isAuthenticated]);
+  }, [token]);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError("");
 
-    const validUsernames = ["admin", "jishnu@zen10.in", "admin@zen10.studio"];
-    const validPasswords = ["admin", "zen10admin", "admin123"];
+    try {
+      const res = await fetch("/api/admin/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
 
-    if (validUsernames.includes(username.toLowerCase().trim()) && validPasswords.includes(password.trim())) {
-      setIsAuthenticated(true);
-      sessionStorage.setItem("zen10-admin-auth", "true");
-      fetchLeads();
-    } else {
-      setLoginError("Invalid admin credentials. Use admin / admin.");
+      const data = await res.json();
+      if (res.ok && data.success && data.token) {
+        setToken(data.token);
+        sessionStorage.setItem("zen10-admin-token", data.token);
+        fetchLeads(data.token);
+      } else {
+        setLoginError(data.error || "Invalid admin credentials.");
+      }
+    } catch (err) {
+      setLoginError("Failed to connect to authentication service.");
     }
   };
 
   const handleLogout = () => {
-    setIsAuthenticated(false);
-    sessionStorage.removeItem("zen10-admin-auth");
+    setToken("");
+    sessionStorage.removeItem("zen10-admin-token");
   };
 
   const handleStatusChange = async (id: string, newStatus: Lead["status"]) => {
     try {
       const res = await fetch("/api/leads", {
         method: "PATCH",
-        headers: { "Content-Type": "application/json" },
+        headers: { 
+          "Content-Type": "application/json",
+          "x-admin-key": token
+        },
         body: JSON.stringify({ id, status: newStatus })
       });
       if (res.ok) {
@@ -102,7 +134,10 @@ export default function AdminPage() {
     if (!confirm("Are you sure you want to delete this submission?")) return;
     try {
       const res = await fetch(`/api/leads?id=${encodeURIComponent(id)}`, {
-        method: "DELETE"
+        method: "DELETE",
+        headers: {
+          "x-admin-key": token
+        }
       });
       if (res.ok) {
         setLeads((prev) => prev.filter((l) => l.id !== id));
@@ -220,7 +255,7 @@ export default function AdminPage() {
           </div>
           <div className="flex items-center gap-4">
             <button
-              onClick={fetchLeads}
+              onClick={() => fetchLeads()}
               className="py-2 px-4 border border-hairline bg-paper-raised text-xs font-mono text-ink hover:bg-paper-sunken transition-colors cursor-pointer"
             >
               🔄 Refresh Sync
