@@ -5,7 +5,7 @@ import Image from "next/image";
 export const metadata: Metadata = {
   title: "Motion & Brand Design",
   description:
-    "Marks, type systems, and animation that carry a brand — not a logo and a guess. ZEN10's motion and physics lab, Hyderabad.",
+    "Marks, type systems, and animation that carry a brand — not a logo and a guess. ZEN10's motion and physics lab, Bangalore.",
   alternates: { canonical: "https://zen10.in/motion" },
 };
 

@@ -250,7 +250,7 @@ export default function FanOutHero() {
             </span>
           </h1>
           <p className="fan-lead text-ink-2">
-            {renderPulloutWords("A design studio in Hyderabad making premium web work at honest prices.")}
+            {renderPulloutWords("A design studio in Bangalore MG Road making premium web work at honest prices.")}
           </p>
           <div className="fan-ctas pointer-events-auto">
             <Link

@@ -76,7 +76,7 @@ export default function StudioPage() {
         </div>
         <h1 className="t-d1 text-ink max-w-3xl leading-[1.05]">Services, process, and deliverables.</h1>
         <p className="t-lead text-ink-2 max-w-xl pl-0">
-          A boutique agency in Hyderabad crafting high-fidelity storefronts, dashboard tools, and custom animations.
+          A boutique agency in Bangalore MG Road crafting high-fidelity storefronts, dashboard tools, and custom animations.
         </p>
       </div>
 

@@ -38,7 +38,7 @@ export default function PrivacyPage() {
           <section className="flex flex-col gap-3">
             <h2 className="text-xl font-display font-medium text-ink">1. Overview & Data Controller</h2>
             <p>
-              ZEN10 Studio (&quot;ZEN10&quot;, &quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) operates a boutique web engineering and design agency headquartered in Hyderabad, Telangana, India. We are committed to safeguarding the privacy and confidential business information of every visitor, client, and inquiry applicant.
+              ZEN10 Studio (&quot;ZEN10&quot;, &quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) operates a boutique web engineering and design agency headquartered in Bangalore MG Road, Karnataka, India. We are committed to safeguarding the privacy and confidential business information of every visitor, client, and inquiry applicant.
             </p>
             <p>
               This Privacy Policy explains how we collect, process, store, and protect your personal information when you visit our website, use our inquiry tools, or submit project briefs.
@@ -111,7 +111,7 @@ export default function PrivacyPage() {
               <li>Request permanent deletion (&quot;Right to be Forgotten&quot;) of your lead records from our database.</li>
             </ul>
             <p>
-              To exercise any of these rights, please email our Data Protection Lead directly at <a href="mailto:jishnu@zen10.in" className="text-jade font-semibold underline">jishnu@zen10.in</a>.
+              To exercise any of these rights, please email our Data Protection Lead directly at <a href="mailto:zen10inquiry@gmail.com" className="text-jade font-semibold underline">zen10inquiry@gmail.com</a>.
             </p>
           </section>
 
@@ -119,8 +119,8 @@ export default function PrivacyPage() {
             <h2 className="text-xl font-display font-medium text-ink">8. Contact Information</h2>
             <p className="font-mono text-xs text-ink-3 leading-relaxed">
               ZEN10 Studio · Data Protection Office<br />
-              Financial District, Gachibowli, Hyderabad, Telangana 500032, India<br />
-              Direct Email: <a href="mailto:jishnu@zen10.in" className="text-jade underline">jishnu@zen10.in</a>
+              MG Road, Bangalore, Karnataka 560001, India<br />
+              Direct Email: <a href="mailto:zen10inquiry@gmail.com" className="text-jade underline">zen10inquiry@gmail.com</a>
             </p>
           </section>
 

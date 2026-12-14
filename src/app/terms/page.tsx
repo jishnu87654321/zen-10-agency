@@ -107,7 +107,7 @@ export default function TermsPage() {
           <section className="flex flex-col gap-3">
             <h2 className="text-xl font-display font-medium text-ink">7. Governing Law & Dispute Resolution</h2>
             <p>
-              These Terms of Service are governed by and construed in accordance with the laws of the Republic of India. Any disputes arising out of these terms or services shall be subject to the exclusive jurisdiction of the courts located in <strong className="text-ink">Hyderabad, Telangana, India</strong>.
+              These Terms of Service are governed by and construed in accordance with the laws of the Republic of India. Any disputes arising out of these terms or services shall be subject to the exclusive jurisdiction of the courts located in <strong className="text-ink">Bangalore, Karnataka, India</strong>.
             </p>
           </section>
 
@@ -115,8 +115,8 @@ export default function TermsPage() {
             <h2 className="text-xl font-display font-medium text-ink">8. Contact & Formal Notices</h2>
             <p className="font-mono text-xs text-ink-3 leading-relaxed">
               ZEN10 Studio · Legal Department<br />
-              Financial District, Gachibowli, Hyderabad, Telangana 500032, India<br />
-              Direct Email: <a href="mailto:jishnu@zen10.in" className="text-jade underline">jishnu@zen10.in</a>
+              MG Road, Bangalore, Karnataka 560001, India<br />
+              Direct Email: <a href="mailto:zen10inquiry@gmail.com" className="text-jade underline">zen10inquiry@gmail.com</a>
             </p>
           </section>
 

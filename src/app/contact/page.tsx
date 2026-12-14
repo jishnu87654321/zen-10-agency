@@ -220,19 +220,19 @@ export default function ContactPage() {
               <p className="t-small text-ink-2 mb-2 leading-relaxed">
                 If you prefer to bypass the brief builder, write to us directly or schedule a call.
               </p>
-              <a href="mailto:jishnu@zen10.in" className="font-mono text-sm font-semibold text-jade hover:text-jade-hover underline">
-                jishnu@zen10.in
+              <a href="mailto:zen10inquiry@gmail.com" className="font-mono text-sm font-semibold text-jade hover:text-jade-hover underline">
+                zen10inquiry@gmail.com
               </a>
             </div>
             
             <div className="w-full h-[1px] bg-hairline" />
             
             <div>
-              <h4 className="t-meta text-ink-3 mb-4 font-mono text-xs">HYDERABAD OFFICE</h4>
+              <h4 className="t-meta text-ink-3 mb-4 font-mono text-xs">BANGALORE OFFICE</h4>
               <p className="t-small text-ink-2 leading-relaxed">
                 ZEN10 Studio<br />
-                Financial District, Gachibowli<br />
-                Hyderabad, Telangana, 500032
+                MG Road<br />
+                Bangalore, Karnataka, 560001
               </p>
             </div>
           </div>

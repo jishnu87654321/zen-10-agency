@@ -64,7 +64,7 @@ export default function PricingSection() {
         <div className="max-w-xl">
           <h2 className="t-d2 text-ink mb-6">Tailored scopes for real client work.</h2>
           <p className="t-lead text-ink-2">
-            No visual builder lock-in or hidden hosting rents. Custom engineered project tiers tailored to your exact business requirements in Hyderabad.
+            No visual builder lock-in or hidden hosting rents. Custom engineered project tiers tailored to your exact business requirements in Bangalore.
           </p>
         </div>
 

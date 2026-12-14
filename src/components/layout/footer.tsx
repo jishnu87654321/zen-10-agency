@@ -51,7 +51,7 @@ export default function Footer() {
   }, []);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText("jishnu@zen10.in");
+    navigator.clipboard.writeText("zen10inquiry@gmail.com");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -191,7 +191,7 @@ export default function Footer() {
                 onClick={handleCopy}
                 className="group flex flex-col items-start gap-1 font-mono text-sm font-medium hover:text-jade transition-colors text-left"
               >
-                <span>jishnu@zen10.in</span>
+                <span>zen10inquiry@gmail.com</span>
                 <span className="text-[10px] text-ink-3 group-hover:text-jade transition-colors uppercase">
                   {copied ? "Copied ✓" : "Click to copy email"}
                 </span>
@@ -216,7 +216,7 @@ export default function Footer() {
               opacity: getInterpolation(0.84, 1.00, progress)
             }}
           >
-            <div>© 2026 ZEN10 STUDIO · Hyderabad, India</div>
+            <div>© 2026 ZEN10 STUDIO · Bangalore MG Road, India</div>
             <div className="flex items-center gap-6 font-mono text-xs">
               <Link href="/privacy" className="hover:text-jade transition-colors">PRIVACY POLICY</Link>
               <span className="text-hairline">•</span>

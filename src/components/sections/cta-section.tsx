@@ -23,7 +23,7 @@ export default function CtaSection() {
             Ready to build a premium web product?
           </h2>
           <p className="t-lead text-jade-wash pl-0">
-            Send us a brief description of your project. We respond to all qualified studio requests in Hyderabad within 24 hours.
+            Send us a brief description of your project. We respond to all qualified studio requests in Bangalore within 24 hours.
           </p>
         </div>
 
@@ -35,7 +35,7 @@ export default function CtaSection() {
             Start a project →
           </Link>
           <a
-            href="mailto:jishnu@zen10.in"
+            href="mailto:zen10inquiry@gmail.com"
             className="px-8 py-4 border border-jade-hairline text-center font-mono text-xs tracking-wider uppercase font-medium hover:bg-jade-hover transition-colors inline-block"
           >
             Direct email

@@ -12,13 +12,13 @@ import InquiryModal from "@/components/ui/inquiry-modal";
 export const metadata: Metadata = {
   metadataBase: new URL("https://zen10.in"),
   title: {
-    default: "ZEN10 — Web Design Studio in Hyderabad",
+    default: "ZEN10 — Web Design Studio in Bangalore",
     template: "%s · ZEN10",
   },
   description:
-    "ZEN10, a design studio in Hyderabad making premium web work at honest prices. Websites and custom tools, built with care.",
+    "ZEN10, a design studio in Bangalore MG Road making premium web work at honest prices. Websites and custom tools, built with care.",
   keywords: [
-    "web design Hyderabad",
+    "web design Bangalore",
     "website design agency India",
     "custom web development",
     "UI UX design studio",
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
 };
 
 // Organization + LocalBusiness (Part 3.1). Every value below matches copy
-// that is genuinely live on the site — the contact page's real Hyderabad
+// that is genuinely live on the site — the contact page's real Bangalore MG Road
 // address and the studio's own description. No sameAs profiles are listed
 // because none are confirmed live; add one only once it's a real, live URL.
 const organizationSchema = {
@@ -63,13 +63,13 @@ const organizationSchema = {
   name: "ZEN10",
   url: "https://zen10.in",
   description:
-    "ZEN10, a web design studio in Hyderabad making premium web work at honest prices.",
+    "ZEN10, a web design studio in Bangalore MG Road making premium web work at honest prices.",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Financial District, Gachibowli",
-    addressLocality: "Hyderabad",
-    addressRegion: "Telangana",
-    postalCode: "500032",
+    streetAddress: "MG Road",
+    addressLocality: "Bangalore",
+    addressRegion: "Karnataka",
+    postalCode: "560001",
     addressCountry: "IN",
   },
   areaServed: { "@type": "Country", name: "India" },
